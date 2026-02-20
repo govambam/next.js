@@ -269,6 +269,7 @@ export async function pipeNodeReadableToResponse(
         }
       })
 
+      writable.on('error', () => {})
       readable.pipe(writable)
 
       await finished.promise
